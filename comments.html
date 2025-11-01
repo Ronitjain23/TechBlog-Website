@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comments</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <h2 id="allcomments-heading">All Comments</h2>
+    <div id="comment-display-container">
+
+    </div>
+
+    <script>
+      let commentdisplaycontainer = document.getElementById(
+        "comment-display-container"
+      );
+
+      let commentbyuser = JSON.parse(localStorage.getItem("usercomment")) || [];
+
+      commentbyuser.forEach((e) => {
+        let newcomment = document.createElement("p");
+        newcomment.innerHTML = e;
+        commentdisplaycontainer.appendChild(newcomment);
+        newcomment.classList.add("newcomment")
+      });
+    </script>
+  </body>
+</html>
